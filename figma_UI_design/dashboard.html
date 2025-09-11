@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard — EduSaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r hidden md:block">
+            <div class="p-6">
+                <a href="/dashboard.html" class="text-xl font-bold">EduSaaS</a>
+            </div>
+            <nav class="px-4 py-2">
+                <a href="/dashboard.html" class="block py-2 px-3 rounded hover:bg-gray-50">Overview</a>
+                <a href="/courses.html" class="block py-2 px-3 rounded hover:bg-gray-50">Courses</a>
+                <a href="/assignments.html" class="block py-2 px-3 rounded hover:bg-gray-50">Assignments</a>
+                <a href="/profile.html" class="block py-2 px-3 rounded hover:bg-gray-50">Profile</a>
+                <a href="/logout" class="block py-2 px-3 rounded hover:bg-gray-50 text-red-600">Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main class="flex-1 p-6">
+            <!-- Top bar -->
+            <div class="flex items-center justify-between">
+                <h1 class="text-2xl font-bold">Dashboard</h1>
+                <div class="flex items-center gap-4">
+                    <div id="userAvatar" class="w-10 h-10 rounded-full bg-gray-200"></div>
+                </div>
+            </div>
+
+            <!-- Widgets -->
+            <section class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded shadow">
+                    <h3 class="text-sm font-semibold text-gray-500">Enrolled Courses</h3>
+                    <p id="enrolledCount" class="mt-3 text-2xl font-bold">—</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow">
+                    <h3 class="text-sm font-semibold text-gray-500">Pending Assignments</h3>
+                    <p id="pendingCount" class="mt-3 text-2xl font-bold">—</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow">
+                    <h3 class="text-sm font-semibold text-gray-500">Progress</h3>
+                    <p id="progress" class="mt-3 text-2xl font-bold">—</p>
+                </div>
+            </section>
+
+            <!-- Feed / Recent activity -->
+            <section class="mt-8">
+                <h2 class="text-xl font-semibold">Recent</h2>
+                <div id="recentList" class="mt-4 space-y-3">
+                    <!-- JavaScript will populate -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Example API usage hints:
+        // - Courses: Fake Store API -> https://fakestoreapi.com/products
+        // - Assignments: JSONPlaceholder -> https://jsonplaceholder.typicode.com/todos
+        // - Profile/user avatar: Random User -> https://randomuser.me/api
+        async function loadDashboard() {
+            try {
+                // Fake Store (courses)
+                const coursesRes = await fetch('https://fakestoreapi.com/products?limit=6');
+                const courses = await coursesRes.json();
+                document.getElementById('enrolledCount').textContent = courses.length;
+
+                // Assignments (todos) - count incomplete as pending
+                const todosRes = await fetch('https://jsonplaceholder.typicode.com/todos?_limit=10');
+                const todos = await todosRes.json();
+                const pending = todos.filter(t => !t.completed).length;
+                document.getElementById('pendingCount').textContent = pending;
+
+                // Random user (profile)
+                const userRes = await fetch('https://randomuser.me/api/');
+                const u = await userRes.json();
+                const avatar = u.results?.[0]?.picture?.thumbnail;
+                if (avatar) {
+                    document.getElementById('userAvatar').style.backgroundImage = `url(${avatar})`;
+                    document.getElementById('userAvatar').style.backgroundSize = 'cover';
+                }
+
+                // Progress: mock: percent of completed todos
+                const completed = todos.filter(t => t.completed).length;
+                const pct = Math.round((completed / todos.length) * 100);
+                document.getElementById('progress').textContent = `${pct}%`;
+
+                // Populate recent
+                const recentList = document.getElementById('recentList');
+                todos.slice(0, 5).forEach(t => {
+                    const el = document.createElement('div');
+                    el.className = 'bg-white p-4 rounded shadow-sm flex justify-between';
+                    el.innerHTML = `<div><strong>${t.title}</strong><div class="text-xs text-gray-500">${t.completed ? 'Completed' : 'Pending'}</div></div><div class="text-sm">${t.id}</div>`;
+                    recentList.appendChild(el);
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+        loadDashboard();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EduSaaS — Learn smarter</title>
+    <!-- Tailwind CDN for quick prototyping (replace with build pipeline for production) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+    <!-- Header / Navbar -->
+    <header class="bg-white shadow">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <a href="/" class="text-2xl font-bold">EduSaaS</a>
+                <nav class="hidden md:flex gap-6 text-sm">
+                    <a href="#features" class="hover:underline">Features</a>
+                    <a href="#about" class="hover:underline">About</a>
+                    <a href="#contact" class="hover:underline">Contact</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/login.html" class="px-4 py-2 border rounded">Login</a>
+                <a href="/signup.html" class="px-4 py-2 bg-blue-600 text-white rounded">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="container mx-auto px-6 py-16 flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2">
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Learn new skills. Faster.</h1>
+            <p class="mt-4 text-lg text-gray-600">Interactive courses, trackable goals and assignments — built for busy
+                learners and teams.</p>
+            <div class="mt-8 flex gap-4">
+                <a href="/signup.html" class="px-6 py-3 rounded bg-blue-600 text-white">Get Started</a>
+                <a href="#features" class="px-6 py-3 rounded border">View features</a>
+            </div>
+        </div>
+        <div class="md:w-1/2">
+            <!-- Replaced Hero Illustration with an image -->
+            <img src="hero illustration.jpg"
+                alt="l" class="w-full h-64 object-cover rounded-lg shadow-lg">
+        </div>
+        
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="container mx-auto px-6 py-12">
+        <h2 class="text-2xl font-bold">Features</h2>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Feature card -->
+            <article class="bg-white p-6 rounded-lg shadow">
+                <div class="h-12 w-12 rounded-full flex items-center justify-center bg-blue-50">🔒</div>
+                <h3 class="mt-4 font-semibold">Secure Authentication</h3>
+                <p class="mt-2 text-sm text-gray-600">Sign in and manage sessions safely.</p>
+            </article>
+            <article class="bg-white p-6 rounded-lg shadow">
+                <div class="h-12 w-12 rounded-full flex items-center justify-center bg-blue-50">📚</div>
+                <h3 class="mt-4 font-semibold">Course Catalog</h3>
+                <p class="mt-2 text-sm text-gray-600">Browse curated courses with thumbnails and descriptions.</p>
+            </article>
+            <article class="bg-white p-6 rounded-lg shadow">
+                <div class="h-12 w-12 rounded-full flex items-center justify-center bg-blue-50">📝</div>
+                <h3 class="mt-4 font-semibold">Assignments & Tracking</h3>
+                <p class="mt-2 text-sm text-gray-600">Create assignments and track progress and deadlines.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container mx-auto px-6 py-12">
+        <h2 class="text-2xl font-bold">About</h2>
+        <p class="mt-4 text-gray-600">EduSaaS is a demo learning platform designed for UI assignments and API
+            integration practice.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12">
+        <div class="container mx-auto px-6 py-8 flex flex-col md:flex-row justify-between">
+            <div>
+                <a href="/" class="font-bold">EduSaaS</a>
+                <p class="mt-2 text-sm text-gray-500">© <span id="year"></span> EduSaaS. All rights reserved.</p>
+            </div>
+            <div class="flex gap-4 items-center">
+                <a href="/privacy.html" class="text-sm">Privacy</a>
+                <a href="/contact.html" class="text-sm">Contact</a>
+                <div class="flex gap-2">
+                    <a aria-label="twitter">twitter 🐦</a>
+                    <a aria-label="linkedin">linkedin 🔗</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // small helper
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

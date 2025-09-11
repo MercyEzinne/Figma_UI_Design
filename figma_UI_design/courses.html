@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Courses — EduSaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-purple-50 to-indigo-50">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r shadow-md hidden md:block">
+            <div class="p-6">
+                <a href="/dashboard.html" class="text-xl font-bold text-indigo-700">EduSaaS</a>
+            </div>
+            <nav class="px-4 py-2 space-y-1">
+                <a href="/dashboard.html" class="block py-2 px-3 rounded hover:bg-indigo-50">Overview</a>
+                <a href="/courses.html"
+                    class="block py-2 px-3 rounded bg-purple-100 text-purple-700 font-semibold">Courses</a>
+                <a href="/assignments.html" class="block py-2 px-3 rounded hover:bg-indigo-50">Assignments</a>
+                <a href="/profile.html" class="block py-2 px-3 rounded hover:bg-indigo-50">Profile</a>
+                <a href="/logout" class="block py-2 px-3 rounded hover:bg-red-50 text-red-600">Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <h1 class="text-3xl font-extrabold text-indigo-800 mb-6">Available Courses</h1>
+
+            <!-- Grid of Courses -->
+            <div id="coursesGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- JavaScript will populate -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function loadCourses() {
+            try {
+                const res = await fetch('https://fakestoreapi.com/products?limit=6');
+                const courses = await res.json();
+
+                const grid = document.getElementById('coursesGrid');
+                courses.forEach(course => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white shadow-md rounded-xl overflow-hidden border hover:shadow-lg transition';
+
+                    card.innerHTML = `
+            <img src="${course.image}" alt="${course.title}" class="w-full h-48 object-contain bg-gray-50 p-4">
+            <div class="p-4 flex flex-col justify-between h-40">
+              <h2 class="font-semibold text-gray-800 line-clamp-2">${course.title}</h2>
+              <p class="text-sm text-gray-500 line-clamp-3">${course.description}</p>
+              <button class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700">
+                Enroll
+              </button>
+            </div>
+          `;
+
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+        loadCourses();
+    </script>
+</body>
+
+</html>
